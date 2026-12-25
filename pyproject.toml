@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mka-coatnet"
+version = "0.1.0"
+description = "Defensive reproduction of Improved CoAtNet for acoustic side-channel keystroke classification on the MKA datasets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MKA CoAtNet Reproduction Contributors" }]
+keywords = ["acoustic side channel", "keystroke sound classification", "CoAtNet", "pytorch", "defensive security"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+]
+dependencies = [
+    "torch>=2.1",
+    "torchaudio>=2.1",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+    "soundfile>=0.12",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "pandas>=2.0"]
+dev = ["pytest>=7.4", "ruff>=0.4", "pandas>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "scripts", "app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mka_coatnet"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+"app/*" = ["E402"]
+"tests/*" = ["E402"]

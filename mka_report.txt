@@ -1,0 +1,75 @@
+MKA layout check: data\mka_v4
+
+File counts by extension:
+  .wav              5759
+  .txt              4938
+  (no extension)    2491
+  .matrix           2401
+  .sound              60
+  .matrix1             1
+  .matrix2             1
+  .matrix3             1
+  .matrix4             1
+  .matrix5             1
+
+Platform        .wav files  folders  paper V3 classes
+-----------------------------------------------------
+HP                     500       72                71
+Lenovo                 477       69                70
+MSI                    490       71                70
+Mac                    427       62                61
+Zoom                   491       72                70
+Messenger              490       71                70
+All Platforms            0        0                73
+
+Total .wav: 5759 | not assigned to a platform: 2884 | paper V3 total samples: 2472
+Note: 'All Platforms' usually aggregates the others, so per-platform sums can exceed the unique clip count. Exact class/sample auditing is done in Phase 2.
+Platforms with no detected .wav files: All Platforms
+
+Folder outline (depth 3):
+mka_v4/  [no files]  (1 subfolders)
+  MKA datasets/  [no files]  (7 subfolders)
+    All Dataset/  [no files]  (4 subfolders)
+      Raw Data/  [no files]  (73 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (73 subfolders)
+      Sound Segment(.matrix)/  [no files]  (73 subfolders)
+      Sound Segment(wav)/  [no files]  (73 subfolders)
+    hp/  [no files]  (4 subfolders)
+      Raw data/  [71 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (71 subfolders)
+      Sound Segment(.matrix)/  [no files]  (71 subfolders)
+      Sound Segment(wav)/  [no files]  (71 subfolders)
+    Lenovo/  [no files]  (4 subfolders)
+      Raw data/  [1 (none), 69 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (70 subfolders)
+      Sound Segment(.matrix)/  [no files]  (70 subfolders)
+      Sound Segment(wav)/  [no files]  (70 subfolders)
+    Mac/  [no files]  (4 subfolders)
+      Raw data/  [61 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (61 subfolders)
+      Sound Segment(.matrix)/  [no files]  (61 subfolders)
+      Sound Segment(wav)/  [no files]  (61 subfolders)
+    Messenger/  [no files]  (4 subfolders)
+      Raw data/  [70 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (70 subfolders)
+      Sound Segment(.matrix)/  [no files]  (70 subfolders)
+      Sound Segment(wav)/  [no files]  (70 subfolders)
+    MSI/  [no files]  (4 subfolders)
+      Raw data/  [70 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (70 subfolders)
+      Sound Segment(.matrix)/  [no files]  (70 subfolders)
+      Sound Segment(wav)/  [no files]  (70 subfolders)
+    Zoom/  [no files]  (4 subfolders)
+      Raw data/  [70 .wav]  (0 subfolders)
+      Sound Segment Metadata(.txt)/  [no files]  (70 subfolders)
+      Sound Segment(.matrix)/  [no files]  (70 subfolders)
+      Sound Segment(wav)/  [no files]  (70 subfolders)
+
+Sample audio headers (Table 5 expects 44,100 Hz):
+  MKA datasets\All Dataset\Raw Data\0\0hp.wav  ->  44100 Hz, 2 ch, 17.775 s, PCM_16
+  MKA datasets\All Dataset\Sound Segment(wav)\cmd\cmdhp2.wav  ->  44100 Hz, 2 ch, 1.000 s, PCM_16
+  MKA datasets\All Dataset\Sound Segment(wav)\ralt\Raltmsi1.wav  ->  44100 Hz, 2 ch, 1.000 s, PCM_16
+  MKA datasets\Lenovo\Sound Segment(wav)\0\01.wav  ->  44100 Hz, 2 ch, 1.000 s, PCM_16
+  MKA datasets\Messenger\Sound Segment(wav)\Lalt\lalt1.wav  ->  48000 Hz, 1 ch, 1.000 s, PCM_16
+
+RESULT: PASS - ready for Phase 2.

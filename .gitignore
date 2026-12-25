@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Raw dataset (CC BY 4.0, download separately from Mendeley Data)
+/data/*
+!/data/README.md
+*.wav
+*.matrix
+!app/demo_assets/*.wav
+
+# Spectrogram caches, training runs, exported artifacts
+/cache/
+/runs/
+/outputs/
+*.npy
+*.npz
+
+# Model checkpoints (attach to GitHub Releases instead of committing)
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# Archives
+*.zip
+*.part
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Streamlit local secrets
+.streamlit/secrets.toml

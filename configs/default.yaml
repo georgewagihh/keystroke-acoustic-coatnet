@@ -1,0 +1,54 @@
+# Default configuration for the MKA CoAtNet reproduction.
+# Precedence: CLI flags > environment variables (MKA_DATA_DIR, MKA_CACHE_DIR,
+# MKA_OUTPUT_DIR) > this file > built-in defaults.
+# NOTE: write floats in scientific notation as 1.0e-3 (PyYAML reads 1e-3 as a string).
+
+seed: 42
+deterministic: false
+
+data:
+  data_dir: null          # path to the extracted MKA V4 root (or set MKA_DATA_DIR)
+  cache_dir: null         # optional on-disk Mel-spectrogram cache directory
+  platform: HP            # HP | Lenovo | MSI | Mac | Zoom | Messenger | "All Platforms"
+  val_fraction: 0.2       # stratified 80:20 split (paper Section 3.2)
+  num_workers: 2
+
+# Paper Table 5 (exact values)
+features:
+  sample_rate: 44100
+  window: hamming
+  win_length: 2048
+  hop_length: 512
+  n_fft: 2048
+  n_mels: 128
+  f_min: 0.0
+  f_max: 8000.0
+  scaling: log_db
+  db_amin: 1.0e-10
+  top_db: null
+  normalization: per_sample_mean_variance
+  norm_eps: 1.0e-6
+  mono: true
+
+# Paper Table 3 / Fig. 2 (lightweight hybrid CoAtNet, 277,735 params at 71 classes)
+model:
+  conv_channels: 32
+  d_model: 32
+  nhead: 8
+  dim_feedforward: 2048
+  num_layers: 2
+  dropout: 0.1
+  freq_pool: mean         # frequency-axis pooling that builds the token sequence
+
+# Paper Section 3.2 / Section 4 (Adam, cross-entropy, batch size 16, 600 epochs)
+train:
+  epochs: 600
+  batch_size: 16
+  lr: 1.0e-3
+  weight_decay: 0.0
+  amp: true
+  checkpoint_every: 10
+  selection_metric: val_macro_f1
+  smoke_epochs: 2
+  smoke_max_samples: 64
+  output_dir: runs

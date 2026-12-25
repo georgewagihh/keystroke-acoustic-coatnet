@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the original paper and the MKA dataset."
+title: "MKA CoAtNet Reproduction"
+type: software
+version: 0.1.1
+date-released: 2026-12-25
+license: MIT
+authors:
+  - name: "MKA CoAtNet Reproduction Contributors"
+abstract: >-
+  A defensive cybersecurity reproduction and acoustic-vulnerability benchmark of the improved
+  CoAtNet keystroke sound classifier on the Multi-Keyboard Acoustic (MKA) Datasets V4.
+keywords:
+  - acoustic side-channel
+  - keystroke sound classification
+  - CoAtNet
+  - defensive security
+preferred-citation:
+  type: article
+  title: "Improved CoAtNet for robust acoustic side-channel attack classification on keyboards"
+  authors:
+    - family-names: "Hama Rawf"
+      given-names: "Karwan Mahdi"
+  journal: "International Journal of Information Security"
+  volume: 25
+  issue: 29
+  year: 2026
+  doi: "10.1007/s10207-025-01194-x"
+references:
+  - type: dataset
+    title: "Multi-Keyboard Acoustic (MKA) Datasets"
+    authors:
+      - family-names: "Rawf"
+        given-names: "Karwan Mahdi"
+      - family-names: "Abdulrahman"
+        given-names: "Ayub"
+    version: "4"
+    doi: "10.17632/bpt2hvf8n3.4"
+    license: CC-BY-4.0
+    repository: "https://data.mendeley.com/datasets/bpt2hvf8n3/4"

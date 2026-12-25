@@ -1,0 +1,75 @@
+{
+  "paper": {
+    "title": "Improved CoAtNet for robust acoustic side-channel attack classification on keyboards",
+    "author": "Karwan Mahdi Hama Rawf",
+    "journal": "International Journal of Information Security",
+    "volume": 25,
+    "article": 29,
+    "year": 2026,
+    "doi": "10.1007/s10207-025-01194-x"
+  },
+  "dataset": {
+    "name": "Multi-Keyboard Acoustic (MKA) Datasets",
+    "paper_version": "V3",
+    "target_version": "V4",
+    "target_doi": "10.17632/bpt2hvf8n3.4",
+    "license": "CC BY 4.0",
+    "paper_total_samples": 2472
+  },
+  "table2_class_counts": {
+    "HP": 71,
+    "Lenovo": 70,
+    "MSI": 70,
+    "Mac": 61,
+    "Zoom": 70,
+    "Messenger": 70,
+    "All Platforms": 73
+  },
+  "table3_parameter_counts": {
+    "71": 277735,
+    "70": 277702,
+    "61": 277405
+  },
+  "table7": {
+    "HP": {
+      "accuracy": 99.76, "precision": 99.79, "recall": 99.76,
+      "f1": 99.76, "specificity": 99.99, "training_minutes": 68.96
+    },
+    "Lenovo": {
+      "accuracy": 99.50, "precision": 99.57, "recall": 99.50,
+      "f1": 99.50, "specificity": 99.99, "training_minutes": 67.98
+    },
+    "Mac": {
+      "accuracy": 99.72, "precision": 99.76, "recall": 99.72,
+      "f1": 99.72, "specificity": 99.99, "training_minutes": 59.24
+    },
+    "MSI": {
+      "accuracy": 100.00, "precision": 100.00, "recall": 100.00,
+      "f1": 100.00, "specificity": 100.00, "training_minutes": 67.98
+    },
+    "Messenger": {
+      "accuracy": 99.76, "precision": 99.79, "recall": 99.76,
+      "f1": 99.76, "specificity": 99.99, "training_minutes": 67.98
+    },
+    "Zoom": {
+      "accuracy": 100.00, "precision": 100.00, "recall": 100.00,
+      "f1": 100.00, "specificity": 100.00, "training_minutes": 67.98
+    }
+  },
+  "paper_average": {
+    "accuracy": 99.80,
+    "precision": 99.81,
+    "recall": 99.80,
+    "f1": 99.80,
+    "specificity": 99.99,
+    "inference_ms": 42,
+    "inference_hardware": "NVIDIA RTX 3060",
+    "total_training_seconds": 24007
+  },
+  "notes": [
+    "Table 7 has no row for the 'All Platforms' aggregate.",
+    "Paper baseline is MKA V3 (2,472 samples); reproduction targets V4, so comparisons are not strictly like-for-like.",
+    "Four platforms share an identical 68-minute training time in Table 7 (likely a reporting artifact).",
+    "Reported accuracies imply a per-platform evaluation set far larger than a 20% hold-out of ~412 samples."
+  ]
+}
