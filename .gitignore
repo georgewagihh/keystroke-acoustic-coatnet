@@ -43,3 +43,8 @@ Thumbs.db
 
 # Streamlit local secrets
 .streamlit/secrets.toml
+
+# local reports
+audit.json
+mka_report.txt
+bench_device.py

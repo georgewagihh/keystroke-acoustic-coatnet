@@ -18,7 +18,7 @@ Multi-Keyboard Acoustic (MKA) Datasets V4
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Scaffold, configs, utilities, dataset layout validator | Done |
-| 2 | MKA V4 parser, Table 5 Mel-spectrogram pipeline, on-disk cache | Planned |
+| 2 | MKA V4 parser, Table 5 Mel-spectrogram pipeline, on-disk cache | Done |
 | 3 | Table 3 / Fig. 2 CoAtNet (277,735 parameters at 71 classes) | Planned |
 | 4 | Training, evaluation metrics, plots, Table 7 comparison | Planned |
 | 5 | Kaggle / Colab training notebook | Planned |
@@ -38,7 +38,11 @@ pip install -e ".[dev]"
 export MKA_DATA_DIR="/path/to/MKA_V4"               # Windows: set MKA_DATA_DIR=C:\path\to\MKA_V4
 
 python scripts/download_mka_v4.py --save-report mka_report.txt
+python scripts/audit_dataset.py --data-dir data/mka_v4 --check-audio --preview 3 --cache-dir cache
 ```
+
+`audit_dataset.py` compares the V4 class/sample counts with the paper's V3 Table 2, checks audio
+headers, shows the stratified 80:20 split and previews Table 5 Mel features.
 
 The validator counts `.wav`, `.matrix` and `.txt` files, detects the six platforms plus
 `All Platforms`, and checks audio headers. It does not download anything.

@@ -62,6 +62,10 @@ def expected_param_count(num_classes: int) -> int:
 
 
 _PLATFORM_KEYS = {re.sub(r"[^a-z0-9]", "", p.lower()): p for p in PLATFORMS}
+# MKA V4 stores the aggregated set in a folder called "All Dataset".
+_PLATFORM_KEYS.update(
+    {"alldataset": "All Platforms", "alldatasets": "All Platforms", "all": "All Platforms"}
+)
 _PLATFORM_PREFIXES = ("mkadatasets", "mkadataset", "mka")
 
 
