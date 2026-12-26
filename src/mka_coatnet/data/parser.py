@@ -41,6 +41,16 @@ def is_segment_wav_dir(name: str) -> bool:
     return key.startswith("soundsegment") and key.endswith("wav") and "matrix" not in key
 
 
+def looks_like_wav(path: Path) -> bool:
+    """True when the file starts with a RIFF/WAVE header (used for files missing ``.wav``)."""
+    try:
+        with path.open("rb") as handle:
+            head = handle.read(12)
+    except OSError:
+        return False
+    return len(head) == 12 and head[:4] == b"RIFF" and head[8:12] == b"WAVE"
+
+
 def is_raw_dir(name: str) -> bool:
     """True for folders holding long raw recordings (for example ``Raw data``)."""
     return _squash(name).startswith("raw")
@@ -84,6 +94,7 @@ class DatasetCatalog:
     raw_wav_counts: Counter[str] = field(default_factory=Counter)
     ignored_ext_counts: Counter[str] = field(default_factory=Counter)
     unlabeled_segment_wavs: int = 0
+    extensionless_wavs: int = 0
 
     def get(self, platform: str) -> PlatformCatalog:
         """Return a platform catalog or raise a helpful ``KeyError``."""
@@ -126,8 +137,15 @@ def parse_dataset(root: str | Path) -> DatasetCatalog:
         for filename in sorted(filenames):
             suffix = Path(filename).suffix.lower()
             if suffix != WAV_SUFFIX:
-                catalog.ignored_ext_counts[suffix or "(no extension)"] += 1
-                continue
+                # MKA V4 contains valid WAV clips without an extension (for example Lenovo
+                # Lalt/Ralt). Inside segment folders they are accepted by their RIFF header.
+                if suffix == "" and segment_idx is not None and looks_like_wav(
+                    directory / filename
+                ):
+                    catalog.extensionless_wavs += 1
+                else:
+                    catalog.ignored_ext_counts[suffix or "(no extension)"] += 1
+                    continue
             if segment_idx is not None:
                 platform = _platform_for(parts[:segment_idx], root_path)
                 if platform is None or len(parts) <= segment_idx + 1:
@@ -242,6 +260,11 @@ def format_audit_report(catalog: DatasetCatalog) -> str:
                 f"NOTE {row['platform']}: class folders not found in 'All Platforms' "
                 f"(naming differences?): {row['classes_not_in_all']}"
             )
+    if catalog.extensionless_wavs:
+        lines.append(
+            f"NOTE: {catalog.extensionless_wavs} extensionless files inside 'Sound Segment(wav)' "
+            "were accepted as WAV clips (valid RIFF/WAVE header)."
+        )
     if catalog.unlabeled_segment_wavs:
         lines.append(f"NOTE: {catalog.unlabeled_segment_wavs} .wav files had no class folder.")
     ignored = ", ".join(f"{k}: {v}" for k, v in sorted(catalog.ignored_ext_counts.items()))

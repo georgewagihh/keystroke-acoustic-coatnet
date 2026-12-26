@@ -10,12 +10,23 @@ import numpy as np
 import torch
 from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader, Dataset
+from tqdm import tqdm
 
 from ..config import FeatureConfig
 from ..utils.seed import make_generator, seed_worker
 from .collate import custom_collate_fn
 from .features import MelFeatureExtractor
 from .parser import DatasetCatalog, Sample
+
+
+def _key_path(path: Path, root: Path | None) -> str:
+    """Portable cache key: the path relative to the dataset root when possible."""
+    if root is not None:
+        try:
+            return path.relative_to(root).as_posix()
+        except ValueError:
+            pass
+    return path.as_posix()
 
 
 class MKAKeystrokeDataset(Dataset):
@@ -31,26 +42,25 @@ class MKAKeystrokeDataset(Dataset):
         class_to_idx: Mapping[str, int],
         extractor: MelFeatureExtractor,
         root: Path | None = None,
+        features: Sequence[torch.Tensor] | None = None,
     ) -> None:
+        if features is not None and len(features) != len(samples):
+            raise ValueError("features must have one tensor per sample")
         self.samples = list(samples)
         self.class_to_idx = dict(class_to_idx)
         self.extractor = extractor
         self.root = root
+        self._features = list(features) if features is not None else None
 
     def __len__(self) -> int:
         return len(self.samples)
 
-    def _key_path(self, path: Path) -> str:
-        if self.root is not None:
-            try:
-                return path.relative_to(self.root).as_posix()
-            except ValueError:
-                pass
-        return path.as_posix()
-
     def __getitem__(self, index: int) -> tuple[torch.Tensor, int, str]:
         sample = self.samples[index]
-        features = self.extractor.from_file(sample.path, self._key_path(sample.path))
+        if self._features is not None:
+            features = self._features[index]
+        else:
+            features = self.extractor.from_file(sample.path, _key_path(sample.path, self.root))
         return features, self.class_to_idx[sample.label], str(sample.path)
 
     @property
@@ -147,6 +157,8 @@ def build_platform_data(
     seed: int = 42,
     cache_dir: str | Path | None = None,
     max_samples: int | None = None,
+    preload: bool = False,
+    progress: bool = False,
 ) -> PlatformData:
     """Create the stratified train/validation/full datasets for one platform.
 
@@ -158,6 +170,9 @@ def build_platform_data(
         seed: Seed of the deterministic split.
         cache_dir: Optional Mel-spectrogram cache directory.
         max_samples: If given, use the deterministic smoke-test subset of this size.
+        preload: Compute every Mel-spectrogram once and keep it in RAM (a few dozen MB per
+            platform); this removes all per-epoch audio/disk work.
+        progress: Show a progress bar while preloading.
     """
     platform_catalog = catalog.get(platform)
     samples = platform_catalog.samples
@@ -168,9 +183,21 @@ def build_platform_data(
     train_idx, val_idx = stratified_split(labels, val_fraction, seed)
     extractor = MelFeatureExtractor(features, cache_dir)
 
+    features: list[torch.Tensor] | None = None
+    if preload:
+        features = [
+            extractor.from_file(s.path, _key_path(s.path, catalog.root))
+            for s in tqdm(samples, desc=f"Mel features ({platform_catalog.platform})",
+                          disable=not progress, leave=False)
+        ]
+
     def make(indices: Sequence[int]) -> MKAKeystrokeDataset:
         return MKAKeystrokeDataset(
-            [samples[i] for i in indices], class_to_idx, extractor, root=catalog.root
+            [samples[i] for i in indices],
+            class_to_idx,
+            extractor,
+            root=catalog.root,
+            features=[features[i] for i in indices] if features is not None else None,
         )
 
     return PlatformData(
@@ -209,3 +236,14 @@ def build_dataloaders(
     )
     val_loader = DataLoader(data.val, shuffle=False, **common)
     return train_loader, val_loader
+
+
+def build_eval_loader(dataset: Dataset, batch_size: int = 16, num_workers: int = 0) -> DataLoader:
+    """Deterministic, unshuffled loader for evaluation."""
+    return DataLoader(
+        dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        num_workers=num_workers,
+        collate_fn=custom_collate_fn,
+    )

@@ -63,7 +63,8 @@ def run_checks(args: argparse.Namespace) -> tuple[list[str], bool]:
     def check(condition: bool, label: str, detail: str = "") -> None:
         results.append((bool(condition), f"{label}{': ' + detail if detail else ''}"))
 
-    lines = [f"Device: {device} | torch {torch.__version__}", ""]
+    threads = torch.get_num_threads()
+    lines = [f"Device: {device} | torch {torch.__version__} | threads {threads}", ""]
     model = build_model(args.num_classes, config.model).to(device)
 
     batch = args.batch_size
@@ -184,11 +185,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--frames", type=int, default=87, help="Time frames of the test input.")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--benchmark", action="store_true", help="Also time inference/training.")
+    parser.add_argument("--threads", type=int, default=None, help="torch CPU threads to use.")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.threads:
+        torch.set_num_threads(args.threads)
     lines, passed = run_checks(args)
     print("\n".join(lines))
     print("\nRESULT: PASS - model matches Table 3 / Fig. 2." if passed else "\nRESULT: FAIL")
